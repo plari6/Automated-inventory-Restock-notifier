@@ -1,0 +1,55 @@
+{
+  "defaults": {
+    "threshold": 10,
+    "critical": 3,
+    "leadTimeDays": 7,
+    "coverDays": 30,
+    "safetyDays": 3,
+    "remindHours": 24,
+    "stockMode": "location"
+  },
+  "stores": [
+    {
+      "id": "outdoor",
+      "name": "Acme Outdoor",
+      "type": "shopify",
+      "shop": "acme-outdoor.myshopify.com",
+      "token": "${SHOPIFY_ADMIN_TOKEN}",
+      "locations": ["Dubai*", "London Warehouse"]
+    },
+    {
+      "id": "home",
+      "name": "Acme Home",
+      "type": "woocommerce",
+      "url": "https://home.example.com",
+      "consumerKey": "${WC_CONSUMER_KEY}",
+      "consumerSecret": "${WC_CONSUMER_SECRET}",
+      "location": "Riyadh Warehouse",
+      "leadTimeDays": 14
+    },
+    {
+      "id": "erp",
+      "type": "csv",
+      "url": "https://docs.google.com/spreadsheets/d/e/XXXX/pub?output=csv"
+    }
+  ],
+  "rules": [
+    { "match": { "sku": "SOCK-*" }, "threshold": 40, "critical": 15, "packSize": 12, "note": "fast mover, sold in cases of 12" },
+    { "match": { "vendor": "FarAway Imports" }, "leadTimeDays": 45, "moq": 200 },
+    { "match": { "tag": ["discontinued", "seasonal"] }, "ignore": true }
+  ],
+  "channels": [
+    { "name": "dubai-team", "type": "slack", "url": "${SLACK_DUBAI_WEBHOOK}" },
+    { "name": "london-team", "type": "teams", "url": "${TEAMS_LONDON_WEBHOOK}" },
+    { "name": "riyadh-team", "type": "telegram", "botToken": "${TELEGRAM_BOT_TOKEN}", "chatId": "${TELEGRAM_RIYADH_CHAT}" },
+    { "name": "purchasing", "type": "email", "to": "buyer@example.com", "smtp": { "host": "${SMTP_HOST}", "port": 587, "user": "${SMTP_USER}", "pass": "${SMTP_PASS}" } },
+    { "name": "erp", "type": "webhook", "url": "${ALERT_WEBHOOK_URL}", "secret": "${ALERT_WEBHOOK_SECRET}" }
+  ],
+  "routes": [
+    { "match": { "location": "Dubai*" }, "channels": ["dubai-team", "purchasing"] },
+    { "match": { "location": "London*" }, "channels": ["london-team", "purchasing"] },
+    { "match": { "store": "home" }, "channels": ["riyadh-team", "purchasing", "erp"] }
+  ],
+  "timezone": "Asia/Dubai",
+  "cron": "*/30 * * * *"
+}

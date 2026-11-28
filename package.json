@@ -1,0 +1,33 @@
+{
+  "name": "inventory-restock-notifier",
+  "version": "1.0.0",
+  "description": "Watches Shopify and WooCommerce stock on a schedule and alerts warehouse teams before products run out, with sales velocity, days of cover and reorder quantities.",
+  "type": "module",
+  "bin": {
+    "restock": "bin/restock.js"
+  },
+  "scripts": {
+    "start": "node bin/restock.js start",
+    "check": "node bin/restock.js check",
+    "demo": "node bin/restock.js demo",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": [
+    "inventory",
+    "restock",
+    "low-stock",
+    "shopify",
+    "woocommerce",
+    "node-cron",
+    "warehouse",
+    "alerts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.1"
+  }
+}

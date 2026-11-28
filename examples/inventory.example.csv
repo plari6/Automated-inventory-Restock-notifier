@@ -1,0 +1,5 @@
+sku,name,variant,warehouse,qty,incoming,min_stock,lead_time_days,supplier,unit_cost,daily_sales,tags
+MUG-BLU,Ceramic Mug,Blue,Main,4,0,10,10,Clay Co,2.50,1.5,
+MUG-RED,Ceramic Mug,Red,Main,0,24,10,10,Clay Co,2.50,2,
+PLATE-26,Dinner Plate 26cm,,Main,55,0,20,14,Clay Co,4.10,3,
+BOWL-S,Soup Bowl,Small,Main,12,0,,,Clay Co,3.00,,clearance

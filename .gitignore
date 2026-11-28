@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/
+restock.config.json
+*.db
+*.db-wal
+*.db-shm
+*.lock

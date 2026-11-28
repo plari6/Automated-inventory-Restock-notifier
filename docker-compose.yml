@@ -1,0 +1,11 @@
+services:
+  restock:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      # mount a multi-store config if you use one:
+      # - ./restock.config.json:/app/restock.config.json:ro
